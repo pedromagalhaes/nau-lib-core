@@ -1,4 +1,4 @@
-import type { Artist, FaqItem, NavLink, ScheduleDay, Testimonial } from '../models'
+import type { Artist, FaqItem, NavLink, ScheduleDay, Testimonial } from '../models/index.js'
 
 export const sampleNavLinks = [
   { label: 'Programme', href: '#programme' },

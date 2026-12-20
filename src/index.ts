@@ -1,14 +1,14 @@
-export { getTimeLeft, useCountdown, type TimeLeft } from './composables/useCountdown'
-export { isValidEmail } from './composables/useEmailValidation'
+export { getTimeLeft, useCountdown, type TimeLeft } from './composables/useCountdown.js'
+export { isValidEmail } from './composables/useEmailValidation.js'
 export {
   THEME_STORAGE_KEY,
   applyTheme,
   useTheme,
   type ThemePreference,
-} from './composables/useTheme'
-export { useScrollReveal } from './composables/useScrollReveal'
-export { collectLinks, isAllowedHref, looksLikeUrl, safeHref } from './utils/links'
-export { subscribe, type SubscribeOptions, type SubscribeResult } from './services/newsletter'
+} from './composables/useTheme.js'
+export { useScrollReveal } from './composables/useScrollReveal.js'
+export { collectLinks, isAllowedHref, looksLikeUrl, safeHref } from './utils/links.js'
+export { subscribe, type SubscribeOptions, type SubscribeResult } from './services/newsletter.js'
 export type {
   Artist,
   FaqItem,
@@ -18,4 +18,4 @@ export type {
   ScheduleDay,
   ScheduleItem,
   Testimonial,
-} from './models'
+} from './models/index.js'

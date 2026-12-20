@@ -2,6 +2,8 @@
 
 A UI-free TypeScript library for Vue 3 apps: composables, utilities, services, content models and test fixtures. Published to npm as `@pedromagalhaes/nau-lib-core`.
 
+During local development, also read the shared workspace rules in `../AGENTS.md` when present.
+
 ## Rules
 
 - No UI: no `.vue` files, no CSS. Components belong in `nau-lib-ui`.
@@ -12,4 +14,5 @@ A UI-free TypeScript library for Vue 3 apps: composables, utilities, services, c
 
 ## Checks
 
-`pnpm lint`, `pnpm format:check`, `pnpm type-check`, `pnpm test`, `pnpm build && pnpm verify:dist`.
+Run these commands separately: `pnpm lint`, `pnpm format:check`, `pnpm type-check`,
+`pnpm test`, `pnpm build`, `pnpm verify:dist`.

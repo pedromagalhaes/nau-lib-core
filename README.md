@@ -1,6 +1,20 @@
 # nau-lib-core
 
-Shared logic for the nau projects: composables, utilities, services, content models and test fixtures. It has no UI; components live in `nau-lib-ui`.
+Shared TypeScript logic for Vue 3 applications. The [public API](src/index.ts)
+covers countdowns, email validation, theme preferences, scroll reveal, link
+handling, a newsletter client and content models. Sample data has a
+[separate entry point](src/fixtures/index.ts).
+
+## Role in NAU
+
+For a countdown that shows the wrong remaining time, check `getTimeLeft` here.
+For clipped labels, check the component in [nau-lib-ui](https://github.com/pedromagalhaes/nau-lib-ui).
+The application supplies the deadline and translated labels.
+
+[nau-web](https://github.com/pedromagalhaes/nau-web) uses the published package.
+The sandbox can read a fictional Jira request that selects `nau-lib-core`.
+Changes here still go through maintainer PRs. The [delivery roadmap](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md#implementation-order)
+introduces explicit targets first and AI-assisted selection for **Not sure** later.
 
 ## Install
 
@@ -8,7 +22,7 @@ Shared logic for the nau projects: composables, utilities, services, content mod
 pnpm add @pedromagalhaes/nau-lib-core vue
 ```
 
-`vue` is a peer dependency: the app provides it, so there is only ever one copy.
+`vue` is a peer dependency provided by the application.
 
 ## Entry points
 
@@ -21,14 +35,26 @@ App-specific values, such as the allowed link domains or the newsletter endpoint
 
 ## Development
 
+Use Node from `.nvmrc` and the pnpm version pinned in `package.json`.
+
 ```sh
-pnpm install
-pnpm lint && pnpm format:check && pnpm type-check && pnpm test
-pnpm build && pnpm verify:dist
+nvm use
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm format:check
+pnpm type-check
+pnpm test
+pnpm build
+pnpm verify:dist
 ```
 
 ## Releasing
 
-1. Bump `version` in `package.json` in a PR and merge it.
-2. Tag the merge commit with `vX.Y.Z` (matching `package.json`) and push the tag.
-3. The `Release` workflow checks that the tag matches `package.json`, runs every check and publishes to npm with provenance. No npm token is stored: npm trusts this repo's `release.yml` workflow (trusted publishing).
+A maintainer reviews the version bump, checks that npm trusted publishing
+is configured for [release.yml](.github/workflows/release.yml), then tags the
+reviewed commit with the matching `vX.Y.Z` version. The workflow checks that
+the commit is on main, verifies the version and runs lint, type checks, tests,
+the build and distribution checks before publishing to npm via OIDC.
+
+Merging a library PR leaves consumers on their existing versions. Update the
+dependency and lockfile in a separate consumer PR after publication.

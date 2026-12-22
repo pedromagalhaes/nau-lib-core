@@ -7,14 +7,19 @@ handling, animation timing, formatting, sorting, a newsletter client and content
 
 ## Role in NAU
 
-For a countdown that shows the wrong remaining time, check `getTimeLeft` here.
-For clipped labels, check the component in [nau-lib-ui](https://github.com/pedromagalhaes/nau-lib-ui).
-The application supplies the deadline and translated labels.
+[nau-web](https://github.com/pedromagalhaes/nau-web) decides what a delivery
+step means and which language to use. Core supplies timing, sorting and
+formatting. [UI](https://github.com/pedromagalhaes/nau-lib-ui) renders the
+controls.
 
-[nau-web](https://github.com/pedromagalhaes/nau-web) consumes the package through its public entry point.
-The sandbox can read a fictional Jira request that selects `nau-lib-core`.
-Changes here still go through maintainer PRs. The [delivery roadmap](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md#implementation-order)
-introduces explicit targets first and AI-assisted selection for **Not sure** later.
+The motion and formatting exports below require version 0.2.0 or later.
+Check [npm](https://www.npmjs.com/package/@pedromagalhaes/nau-lib-core) before
+adopting them. A Git tag alone does not confirm publication.
+
+The [sandbox](https://github.com/pedromagalhaes/ai-delivery-sandbox) can
+check this repository as an explicit Jira target. A real Jira delivery to
+this library and a separate website upgrade remain on the
+[roadmap](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md#implementation-order).
 
 ## Motion and data helpers
 
@@ -60,6 +65,17 @@ pnpm test
 pnpm build
 pnpm verify:dist
 ```
+
+## Review and merge
+
+Every change to `main` requires a pull request and passing CI. The
+[owner check](.github/workflows/owner-review.yml) runs after PR checks and
+review events. For changes from a contributor or the delivery App, the
+repository owner must approve the latest commit. New commits require fresh
+approval. Owner-authored changes still need passing checks.
+
+Only administrators can merge through a PR. The owner is the sole
+administrator. Revisit this restriction before adding another administrator.
 
 ## Releasing
 

@@ -19,3 +19,9 @@ export type {
   ScheduleItem,
   Testimonial,
 } from './models/index.js'
+
+export { useReducedMotion } from './composables/useReducedMotion.js'
+export { useSectionStage, type Later } from './composables/useSectionStage.js'
+export { useSteps } from './composables/useSteps.js'
+export { compareNumbers, type SortDirection } from './utils/compareNumbers.js'
+export { formatCount, formatDate, formatDuration, formatShare, formatUsd } from './utils/format.js'

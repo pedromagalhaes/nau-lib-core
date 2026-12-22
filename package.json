@@ -1,6 +1,6 @@
 {
   "name": "@pedromagalhaes/nau-lib-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared logic for the nau projects: composables, utilities, services, models and fixtures. No UI.",
   "license": "MIT",
   "repository": {

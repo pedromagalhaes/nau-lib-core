@@ -17,8 +17,9 @@ Check [npm](https://www.npmjs.com/package/@pedromagalhaes/nau-lib-core) before
 adopting them. A Git tag alone does not confirm publication.
 
 The [sandbox](https://github.com/pedromagalhaes/ai-delivery-sandbox) can
-check this repository as an explicit Jira target. A real Jira delivery to
-this library and a separate website upgrade remain on the
+check this repository as an explicit Jira target. The website already uses
+[version 0.2.0](https://www.npmjs.com/package/@pedromagalhaes/nau-lib-core/v/0.2.0).
+A complete Jira delivery to this library remains on the
 [roadmap](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md#implementation-order).
 
 ## Motion and data helpers
